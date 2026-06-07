@@ -8,4 +8,10 @@ dependencies:
   - numpy
   - pandas
   - scipy
+  - geopandas
+  - astropy
+  - ephem
+  - sgp4
+  - statsmodels
+  - matplotlib
   - pip

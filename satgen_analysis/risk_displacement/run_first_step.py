@@ -10,12 +10,24 @@ from pathlib import Path
 
 import networkx as nx
 
-from config import DEFAULT_GROUND_STATIONS_FILE, DEFAULT_SATELLITE_DATA_NAME, PROJECT_OUTPUTS_DIR, graph_dir
+from config import (
+    CITY_SET_NAME,
+    DEFAULT_DYNAMIC_STATE_UPDATE_INTERVAL_MS,
+    DEFAULT_GROUND_STATIONS_FILE,
+    DEFAULT_SATELLITE_DATA_NAME,
+    DEFAULT_SIMULATION_END_TIME_SECONDS,
+    NATURAL_EARTH_DATA_NAMES,
+    PROJECT_OUTPUTS_DIR,
+    dynamic_state_dir,
+    graph_dir,
+    paths_file,
+    usage_ranking_dir,
+)
 
 from .link_stress import compute_link_load, compute_link_stress
 from .metrics import summarize_policy
 from .routing_policies import route_flows
-from .scenarios import flows_to_rows, load_ground_stations
+from .scenarios import flows_to_rows, ground_station_population_stats, load_ground_stations
 from .traffic_models import generate_flows
 
 DEFAULT_TRAFFIC_MODELS = [
@@ -78,20 +90,37 @@ def run_first_step(
     graph_path: Path | None = None,
     ground_stations_file: Path = DEFAULT_GROUND_STATIONS_FILE,
     output_dir: Path | None = None,
+    constellation: str = "kuiper",
+    simulation_duration: int = DEFAULT_SIMULATION_END_TIME_SECONDS,
+    dynamic_update_interval: int = DEFAULT_DYNAMIC_STATE_UPDATE_INTERVAL_MS,
 ) -> dict[str, object]:
     """Run traffic scenario generation, routing, link stress, and metrics."""
 
     output_dir = output_dir or PROJECT_OUTPUTS_DIR / "risk_displacement"
-    graph_path = graph_path or default_graph_path()
+    data_name = NATURAL_EARTH_DATA_NAMES.get(constellation, DEFAULT_SATELLITE_DATA_NAME)
+    graph_path = graph_path or graph_dir(data_name, 0) / "graph_at_0.pkl"
 
     stations, population_available = load_ground_stations(ground_stations_file)
+    population_stats = ground_station_population_stats(stations)
     graph = load_graph_snapshot(graph_path)
 
     all_flows = []
     scenario_manifest = {
         "ground_stations_file": str(ground_stations_file),
+        "city_set_name": CITY_SET_NAME,
+        "city_population_source": "Natural Earth ne_10m_populated_places_simple POP_MAX",
         "num_ground_stations": len(stations),
+        "num_cities": population_stats["num_cities"],
         "population_available": population_available,
+        "min_population": population_stats["min_population"],
+        "max_population": population_stats["max_population"],
+        "median_population": population_stats["median_population"],
+        "constellation": constellation,
+        "simulation_duration": simulation_duration,
+        "dynamic_update_interval": dynamic_update_interval,
+        "generated_fstate_path": str(dynamic_state_dir(data_name, dynamic_update_interval, simulation_duration)),
+        "generated_paths_path": str(paths_file(data_name, 0)),
+        "generated_usage_ranking_path": str(usage_ranking_dir(data_name, 0, dynamic_update_interval, simulation_duration)),
         "traffic_models": traffic_models,
         "num_seeds": num_seeds,
         "num_pairs": num_pairs,
@@ -150,6 +179,20 @@ def run_first_step(
 
     manifest = {
         "graph_path": str(graph_path),
+        "city_set_name": CITY_SET_NAME,
+        "city_population_source": "Natural Earth ne_10m_populated_places_simple POP_MAX",
+        "ground_station_file": str(ground_stations_file),
+        "num_cities": population_stats["num_cities"],
+        "population_available": population_available,
+        "min_population": population_stats["min_population"],
+        "max_population": population_stats["max_population"],
+        "median_population": population_stats["median_population"],
+        "constellation": constellation,
+        "simulation_duration": simulation_duration,
+        "dynamic_update_interval": dynamic_update_interval,
+        "generated_fstate_path": str(dynamic_state_dir(data_name, dynamic_update_interval, simulation_duration)),
+        "generated_paths_path": str(paths_file(data_name, 0)),
+        "generated_usage_ranking_path": str(usage_ranking_dir(data_name, 0, dynamic_update_interval, simulation_duration)),
         "output_dir": str(output_dir),
         "routing_policies": routing_policies,
         "link_capacity": link_capacity,
@@ -199,6 +242,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--graph_path", type=Path, default=None)
     parser.add_argument("--ground_stations_file", type=Path, default=DEFAULT_GROUND_STATIONS_FILE)
     parser.add_argument("--output_dir", type=Path, default=PROJECT_OUTPUTS_DIR / "risk_displacement")
+    parser.add_argument("--constellation", choices=["starlink", "kuiper"], default="kuiper")
+    parser.add_argument("--simulation_end_time_seconds", type=int, default=DEFAULT_SIMULATION_END_TIME_SECONDS)
+    parser.add_argument("--dynamic_state_update_interval_ms", type=int, default=DEFAULT_DYNAMIC_STATE_UPDATE_INTERVAL_MS)
     return parser.parse_args(argv)
 
 
@@ -217,4 +263,7 @@ def main(argv: list[str] | None = None) -> dict[str, object]:
         graph_path=args.graph_path,
         ground_stations_file=args.ground_stations_file,
         output_dir=args.output_dir,
+        constellation=args.constellation,
+        simulation_duration=args.simulation_end_time_seconds,
+        dynamic_update_interval=args.dynamic_state_update_interval_ms,
     )

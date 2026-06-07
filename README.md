@@ -1,7 +1,7 @@
 # Risk Displacement
 
-Standalone first-step risk displacement experiment for LEO satellite resilience
-analysis.
+Standalone LeoNet risk displacement project for Natural Earth top-100 city
+ground stations.
 
 This repository is intended to live inside a local Hypatia checkout as a sibling
 of `project/`:
@@ -14,74 +14,112 @@ hypatia/
   satgenpy/
 ```
 
-The repository does not include the Hypatia `project/` folder, generated graph
-data, RTT outputs, or figures. It reads an existing representative graph
-snapshot from the sibling Hypatia checkout by default, and writes new outputs
-under `risk_displacement/outputs/`.
+It does not include the Hypatia `project/` folder or old generated outputs. It
+copies the small amount of graph/path/RTT helper code needed to regenerate new
+data under this repository.
 
-This experiment does not claim to model real Starlink or Kuiper user traffic. It
-uses synthetic offered-load scenarios over the fixed Hypatia top-100 ground
-station set.
+The experiment does not implement ML, RL, GNNs, agents, or ns-3. It also does
+not claim to model real Starlink or Kuiper user traffic.
 
 ## Setup
-
-Create the local Python environment:
 
 ```bash
 conda env create -f environment.yml
 conda activate risk-displacement
 ```
 
-The default paths assume the repository is located at:
+The local Natural Earth shapefile bundle is expected at:
 
 ```text
-/home/leo/hypatia/risk_displacement
+../ne_10m_populated_places_simple/
 ```
 
-For another machine, keep the same sibling layout under a Hypatia checkout.
+Keep `.shp`, `.dbf`, `.shx`, `.prj`, and `.cpg` together.
 
-## Inputs
+## Generate Natural Earth City Inputs
 
-Default ground stations:
+```bash
+python natural_earth_city_set.py
+```
+
+Outputs:
 
 ```text
-../paper/satellite_networks_state/input_data/ground_stations_cities_sorted_by_estimated_2025_pop_top_100.basic.txt
+data/top_100_city_population.csv
+data/ground_stations_top_100_natural_earth.txt
+data/ground_stations_top_100_natural_earth.basic.txt
 ```
 
-Default graph snapshot:
+The project ground-station file uses:
 
 ```text
-../project/satellite_networks/gen_data/kuiper_590_isls_plus_grid_ground_stations_top_100_algorithm_free_one_only_over_isls/graph/delete_0/graph_at_0.pkl
+id,city,latitude,longitude,population
 ```
 
-If the default graph is not available, pass `--graph_path` explicitly.
+The `.basic.txt` file uses elevation `0` in the fifth column for Hypatia
+compatibility.
 
-## Run
+## Regenerate Network State
 
-Smoke-style run:
+Smoke run, 2 seconds, one constellation:
+
+```bash
+python run_generate_natural_earth_networks.py --constellation starlink --smoke
+```
+
+Full run, 200 seconds, both Starlink and Kuiper:
+
+```bash
+python run_generate_natural_earth_networks.py \
+  --constellation both \
+  --simulation_end_time_seconds 200 \
+  --dynamic_state_update_interval_ms 1000
+```
+
+Dataset names:
+
+```text
+starlink_natural_earth_top100
+kuiper_natural_earth_top100
+```
+
+Generated data is written under:
+
+```text
+satellite_networks_state/gen_data/<dataset>/
+outputs/natural_earth_network_generation/<dataset>/
+```
+
+These directories are ignored by git.
+
+## Run First-Step Risk Displacement
+
+Smoke run:
 
 ```bash
 python run_risk_displacement_first_step.py \
+  --constellation starlink \
+  --simulation_end_time_seconds 2 \
   --num_seeds 1 \
   --num_pairs 10 \
   --reciprocal \
+  --traffic_models random_permutation_equal population_weighted gravity_model regional_hotspot \
   --routing_policies shortest_path stress_aware_two_pass \
   --link_capacity 10
 ```
 
-Normal first-step run:
+Normal run:
 
 ```bash
 python run_risk_displacement_first_step.py \
-  --traffic_models random_permutation_equal population_weighted gravity_model regional_hotspot \
+  --constellation kuiper \
+  --simulation_end_time_seconds 200 \
   --num_seeds 3 \
   --num_pairs 50 \
   --reciprocal \
+  --traffic_models random_permutation_equal population_weighted gravity_model regional_hotspot \
   --routing_policies shortest_path stress_aware_two_pass k_shortest_load_balancing \
-  --link_capacity 10.0 \
-  --alpha 2.0 \
-  --beta 0.5 \
-  --k_paths 3
+  --link_capacity 10
 ```
 
 Outputs:
@@ -109,6 +147,9 @@ Routing policies:
 - `shortest_path`
 - `stress_aware_two_pass`
 - `k_shortest_load_balancing`
+
+`population_weighted` uses real `POP_MAX` values from Natural Earth.
+`gravity_model` uses `pop_src * pop_dst / distance_km(src,dst)^beta`.
 
 `demand_weight` is a synthetic offered-load proxy, not Mbps. `link_capacity` is
 a controlled experiment parameter used to normalize link stress.

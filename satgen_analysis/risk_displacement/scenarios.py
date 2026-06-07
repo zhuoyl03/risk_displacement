@@ -6,6 +6,7 @@ import csv
 import warnings
 from dataclasses import dataclass
 from pathlib import Path
+from statistics import median
 from typing import Iterable
 
 
@@ -37,11 +38,11 @@ class Flow:
 
 
 def load_ground_stations(path: Path) -> tuple[list[GroundStation], bool]:
-    """Load Hypatia basic ground-station rows.
+    """Load project ground-station rows.
 
-    The current top-100 file has rows like:
-    ``gid,name,latitude,longitude,elevation``. It does not carry population, so
-    this loader warns once and returns ``population_available=False``.
+    Natural Earth rows use ``gid,city,latitude,longitude,population``. Older
+    Hypatia basic rows use the fifth column as elevation, so they will fall back
+    to uniform population unless a sixth population column is present.
     """
 
     if not path.exists():
@@ -63,10 +64,13 @@ def load_ground_stations(path: Path) -> tuple[list[GroundStation], bool]:
                 raise ValueError(f"Invalid ground station row in {path}: {row}") from exc
 
             population = None
-            if len(row) >= 6:
+            population_index = 4 if "natural_earth" in path.name else 5
+            if len(row) > population_index:
                 try:
-                    population = float(row[5])
-                    population_available = True
+                    parsed_population = float(row[population_index])
+                    if parsed_population > 0:
+                        population = parsed_population
+                        population_available = True
                 except ValueError:
                     population = None
 
@@ -91,6 +95,23 @@ def load_ground_stations(path: Path) -> tuple[list[GroundStation], bool]:
             stacklevel=2,
         )
     return stations, population_available
+
+
+def ground_station_population_stats(stations: list[GroundStation]) -> dict[str, float | int | None]:
+    populations = [float(station.population) for station in stations if station.population is not None and station.population > 0]
+    if not populations:
+        return {
+            "num_cities": len(stations),
+            "min_population": None,
+            "max_population": None,
+            "median_population": None,
+        }
+    return {
+        "num_cities": len(stations),
+        "min_population": min(populations),
+        "max_population": max(populations),
+        "median_population": median(populations),
+    }
 
 
 def infer_region(latitude: float, longitude: float) -> str:

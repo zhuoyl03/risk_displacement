@@ -1,0 +1,101 @@
+ground_station_id,city,country,latitude,longitude,population,population_source,source_dataset
+0,Tokyo,Japan,35.686963,139.749462,35676000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+1,New York,United States of America,40.751925,-73.981963,19040000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+2,Mexico City,Mexico,19.444388,-99.132934,19028000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+3,Mumbai,India,19.018936,72.855043,18978000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+4,Sao Paulo,Brazil,-23.556734,-46.626966,18845000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+5,Delhi,India,28.671939,77.228058,15926000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+6,Shanghai,China,31.218398,121.434559,14987000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+7,Kolkata,India,22.496915,88.32273,14787000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+8,Dhaka,Bangladesh,23.725006,90.406634,12797394,POP_MAX,Natural Earth ne_10m_populated_places_simple
+9,Buenos Aires,Argentina,-34.600556,-58.399477,12795000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+10,Los Angeles,United States of America,33.991924,-118.181926,12500000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+11,Karachi,Pakistan,24.871938,66.988063,12130000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+12,Cairo,Egypt,30.051906,31.248022,11893000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+13,Rio de Janeiro,Brazil,-22.923077,-43.226967,11748000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+14,Osaka,Japan,34.751981,135.458199,11294000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+15,Beijing,China,39.930838,116.38634,11106000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+16,Manila,Philippines,14.606105,120.980271,11100000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+17,Moscow,Russia,55.75411,37.613577,10452000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+18,Istanbul,Turkey,41.106942,29.008056,10061000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+19,Paris,France,48.868639,2.33139,9904000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+20,Seoul,South Korea,37.568295,126.997785,9796000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+21,Lagos,Nigeria,6.445208,3.389585,9466000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+22,Jakarta,Indonesia,-6.172472,106.827492,9125000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+23,Chicago,United States of America,41.831937,-87.752001,8990000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+24,Guangzhou,China,23.146927,113.323064,8829000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+25,London,United Kingdom,51.501941,-0.118668,8567000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+26,Lima,Peru,-12.046067,-77.052008,8012000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+27,Tehran,Iran,35.673889,51.422398,7873000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+28,Kinshasa,Congo (Kinshasa),-4.327778,15.313026,7843000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+29,Bogota,Colombia,4.598369,-74.08529,7772000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+30,Shenzhen,China,22.554316,114.120177,7581000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+31,Wuhan,China,30.581977,114.268071,7243000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+32,Hong Kong,Hong Kong S.A.R.,22.306927,114.183064,7206000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+33,Tianjin,China,39.131972,117.198073,7180000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+34,Chennai,India,13.091934,80.278053,7163000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+35,Taipei,Taiwan,25.035833,121.568333,6900273,POP_MAX,Natural Earth ne_10m_populated_places_simple
+36,Bengaluru,India,12.971941,77.558064,6787000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+37,Bangkok,Thailand,13.751945,100.514699,6704000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+38,Lahore,Pakistan,31.561917,74.348079,6577000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+39,Chongqing,China,29.566923,106.593036,6461000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+40,Hyderabad,India,17.401929,78.478008,6376000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+41,Amaravati,India,16.533658,80.52432,5800000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+42,Santiago,Chile,-33.448068,-70.668987,5720000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+43,Miami,United States of America,25.789557,-80.226052,5585000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+44,Belo Horizonte,Brazil,-19.91308,-43.91695,5575000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+45,Madrid,Spain,40.401972,-3.685298,5567000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+46,Philadelphia,United States of America,40.001919,-75.171942,5492000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+47,Ahmedabad,India,23.031999,72.578058,5375000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+48,Ho Chi Minh City,Vietnam,10.781971,106.693081,5314000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+49,Toronto,Canada,43.701926,-79.421967,5213000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+50,Singapore,Singapore,1.294979,103.853875,5183700,POP_MAX,Natural Earth ne_10m_populated_places_simple
+51,Luanda,Angola,-8.83634,13.232481,5172900,POP_MAX,Natural Earth ne_10m_populated_places_simple
+52,Baghdad,Iraq,33.340594,44.391923,5054000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+53,Barcelona,Spain,41.385245,2.181425,4920000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+54,Haora,India,22.58039,88.329947,4841638,POP_MAX,Natural Earth ne_10m_populated_places_simple
+55,Dallas,United States of America,32.82197,-96.841963,4798000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+56,Shenyeng,China,41.806925,123.448028,4787000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+57,Khartoum,Sudan,15.590024,32.532233,4754000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+58,Pune,India,18.531963,73.848058,4672000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+59,Sydney,Australia,-33.918065,151.183234,4630000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+60,St. Petersburg,Russia,59.94096,30.314074,4553000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+61,Chattogram,Bangladesh,22.331938,91.798022,4529000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+62,Dongguan,China,23.050835,113.742776,4528000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+63,Atlanta,United States of America,33.83196,-84.401895,4506000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+64,Boston,United States of America,42.331906,-71.07196,4467000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+65,Riyadh,Saudi Arabia,24.642779,46.770796,4465000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+66,Houston,United States of America,29.82192,-95.341925,4459000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+67,Hanoi,Vietnam,21.035273,105.848068,4378000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+68,Washington  D.C.,United States of America,38.901495,-77.011364,4338000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+69,Guadalajara,Mexico,20.671962,-103.33198,4198000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+70,Melbourne,Australia,-37.818086,144.97307,4170000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+71,Alexandria,Egypt,31.201965,29.94805,4165000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+72,Chengdu,China,30.671946,104.068074,4123000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+73,Detroit,United States of America,42.331906,-83.082002,4101000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+74,Rangoon,Myanmar,16.7853,96.164732,4088000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+75,Xian,China,34.276971,108.89305,4009000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+76,Porto Alegre,Brazil,-30.048069,-51.201958,3917000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+77,New Taipei,Taiwan,25.012778,121.465,3893740,POP_MAX,Natural Earth ne_10m_populated_places_simple
+78,Surat,India,21.20193,72.838094,3842000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+79,Hechi,China,24.695252,108.083,3830000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+80,Abidjan,Ivory Coast,5.321943,-4.041994,3802000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+81,Brasilia,Brazil,-15.781394,-47.917998,3716996,POP_MAX,Natural Earth ne_10m_populated_places_simple
+82,Ankara,Turkey,39.929184,32.862446,3716000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+83,Monterrey,Mexico,25.671941,-100.331931,3712000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+84,Yokohama,Japan,35.430656,139.602021,3697894,POP_MAX,Natural Earth ne_10m_populated_places_simple
+85,Nanjing,China,32.051965,118.778029,3679000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+86,Montreal,Canada,45.501945,-73.585243,3678000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+87,Guiyang,China,26.581989,106.718093,3662000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+88,Recife,Brazil,-8.0737,-34.917551,3651000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+89,Harbin,China,45.75193,126.648039,3621000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+90,Fortaleza,Brazil,-3.748072,-38.581927,3602319,POP_MAX,Natural Earth ne_10m_populated_places_simple
+91,Urumqi,China,43.806958,87.57306,3575000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+92,Phoenix,United States of America,33.541926,-112.071938,3551000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+93,Zhangzhou,China,24.520375,117.670016,3531147,POP_MAX,Natural Earth ne_10m_populated_places_simple
+94,Salvador,Brazil,-12.968026,-38.481933,3484000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+95,Busan,South Korea,35.096999,129.008102,3480000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+96,San Francisco,United States of America,37.769196,-122.417169,3450000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+97,Johannesburg,South Africa,-26.168099,28.028064,3435000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+98,Berlin,Germany,52.523765,13.399603,3406000,POP_MAX,Natural Earth ne_10m_populated_places_simple
+99,Algiers,Algeria,36.765011,3.048607,3354000,POP_MAX,Natural Earth ne_10m_populated_places_simple
