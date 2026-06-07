@@ -36,7 +36,7 @@ sys.path.insert(0, str(PAPER_NETWORK_STATE_DIR))
 
 CONSTELLATION_MODULES = {
     "starlink": "main_starlink_550",
-    "kuiper": "main_kuiper_590",
+    "kuiper": "main_kuiper_630",
 }
 
 

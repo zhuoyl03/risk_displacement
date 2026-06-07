@@ -80,7 +80,7 @@ Dataset names:
 
 ```text
 starlink_natural_earth_top100
-kuiper_natural_earth_top100
+kuiper_630_natural_earth_top100
 ```
 
 Generated data is written under:

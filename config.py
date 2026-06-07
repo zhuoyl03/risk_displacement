@@ -26,7 +26,7 @@ DEFAULT_GROUND_STATIONS_FILE = PROJECT_DATA_DIR / "ground_stations_top_100_natur
 HYPATIA_GROUND_STATIONS_BASIC_FILE = PROJECT_DATA_DIR / "ground_stations_top_100_natural_earth.basic.txt"
 
 STARLINK_NATURAL_EARTH_DATA_NAME = "starlink_natural_earth_top100"
-KUIPER_NATURAL_EARTH_DATA_NAME = "kuiper_natural_earth_top100"
+KUIPER_NATURAL_EARTH_DATA_NAME = "kuiper_630_natural_earth_top100"
 NATURAL_EARTH_DATA_NAMES = {
     "starlink": STARLINK_NATURAL_EARTH_DATA_NAME,
     "kuiper": KUIPER_NATURAL_EARTH_DATA_NAME,

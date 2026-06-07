@@ -61,22 +61,42 @@ def gen_path(graph_directory, simulation_end_time_ns, dynamic_state_update_inter
 
         paths_at_t = {}
         for src in range(len(ground_stations)):
-            for dst in range(src + 1, len(ground_stations)):
-                src_node_id = len(satellites) + src
-                dst_node_id = len(satellites) + dst
-                try:
-                    H = graph_with_distance.copy()
-                    H.remove_nodes_from([n for n in ground_station_nodes if n not in [src_node_id, dst_node_id]])
+            src_node_id = len(satellites) + src
 
-                    path = nx.shortest_path(H, source=src_node_id, target=dst_node_id, weight='weight')
-                    paths_at_t[(src, dst)] = path
-                    for node in path:
+            def route_weight(u, v, edge_data):
+                if u in ground_station_nodes and u != src_node_id:
+                    return None
+                if v in ground_station_nodes and v != src_node_id:
+                    return None
+                return edge_data["weight"]
+
+            try:
+                distances, source_paths = nx.single_source_dijkstra(
+                    graph_with_distance,
+                    src_node_id,
+                    weight=route_weight,
+                )
+            except nx.NetworkXNoPath:
+                distances, source_paths = {}, {}
+
+            for dst in range(src + 1, len(ground_stations)):
+                dst_node_id = len(satellites) + dst
+                best_distance = None
+                best_path = None
+                for neighbor, edge_data in graph_with_distance[dst_node_id].items():
+                    if neighbor not in satellite_nodes or neighbor not in distances:
+                        continue
+                    candidate_distance = distances[neighbor] + edge_data["weight"]
+                    if best_distance is None or candidate_distance < best_distance:
+                        best_distance = candidate_distance
+                        best_path = source_paths[neighbor] + [dst_node_id]
+
+                paths_at_t[(src, dst)] = best_path
+                if best_path:
+                    for node in best_path:
                         if node in satellite_nodes:
                             satellite_usage[node] += 1
                             total_satellite_usage[node] += 1
-
-                except nx.NetworkXNoPath:
-                    paths_at_t[(src, dst)] = None
 
         paths[t] = paths_at_t
 
