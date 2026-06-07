@@ -1,0 +1,11 @@
+name: risk-displacement
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.9
+  - networkx
+  - numpy
+  - pandas
+  - scipy
+  - pip

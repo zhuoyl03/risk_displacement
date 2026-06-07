@@ -1,0 +1,18 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*.pyo
+
+# OS/editor metadata
+.DS_Store
+.idea/
+.vscode/
+*:Zone.Identifier
+
+# Generated experiment outputs
+outputs/
+
+# Local scratch
+*.log
+*.tmp
+*.bak
